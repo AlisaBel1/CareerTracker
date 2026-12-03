@@ -26,7 +26,6 @@ for the form, Firebase Auth + Firestore. The landing page background is
 [ShaderGradient](https://shadergradient.co) (three.js), lazy loaded so the app itself doesn't pay for it.
 
 ## Running it
-cp .env.example .env.local   # fill in your Firebase web config
 
 ```bash
 npm install

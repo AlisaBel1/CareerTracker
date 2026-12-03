@@ -3,19 +3,18 @@ import { getAuth, GoogleAuthProvider } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
 
-// Values come from .env.local (locally) and Vercel env variables (production).
+// What actually protects the data is firestore.rules (users can only touch their own docs).
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
-  authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.VITE_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.VITE_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.VITE_FIREBASE_APP_ID,
+  apiKey: "AIzaSyCgb2zBEIzfrqTPMlPDYNXuG7bzIb0j_7w",
+  authDomain: "careertracker-aaddf.firebaseapp.com",
+  projectId: "careertracker-aaddf",
+  storageBucket: "careertracker-aaddf.appspot.com",
+  messagingSenderId: "334711286034",
+  appId: "1:334711286034:web:bfe8622609f308d786abcb",
 };
 
-if (!firebaseConfig.apiKey) {
-  throw new Error("Firebase config is missing. Copy .env.example to .env.local and fill it in.");
-}
+
+
 
 const app = initializeApp(firebaseConfig);
 
