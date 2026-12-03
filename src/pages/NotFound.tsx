@@ -1,24 +1,20 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from "react-router-dom";
+import { buttonVariants } from "@/components/ui/button";
+import { Logo } from "@/components/Logo";
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+export default function NotFound() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-muted">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">404</h1>
-        <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-        <a href="/" className="text-primary underline hover:text-primary/90">
-          Return to Home
-        </a>
+    <main className="mx-auto flex min-h-dvh max-w-md flex-col justify-center gap-6 px-6">
+      <Logo />
+      <div className="flex flex-col gap-3">
+        <h1 className="heading-4">This page doesn't exist</h1>
+        <p className="body-3 text-muted-foreground">
+          The link might be old or mistyped. Your applications are safe, they're on the main page.
+        </p>
       </div>
-    </div>
+      <Link to="/" className={buttonVariants({ className: "self-start" })}>
+        Go to my applications
+      </Link>
+    </main>
   );
-};
-
-export default NotFound;
+}
