@@ -26,6 +26,7 @@ for the form, Firebase Auth + Firestore. The landing page background is
 [ShaderGradient](https://shadergradient.co) (three.js), lazy loaded so the app itself doesn't pay for it.
 
 ## Running it
+cp .env.example .env.local   # fill in your Firebase web config
 
 ```bash
 npm install
@@ -46,7 +47,7 @@ src/
 ├── hooks/useApplications.ts   all reads/writes, Firestore or localStorage depending on session
 ├── lib/session.tsx            auth state + guest mode in one context
 └── lib/stages.ts              stage labels/colors and the follow up rule
-firestore.rules           only the owner can read or write their applications
+
 ```
 
 ## Things I'd do next
@@ -54,3 +55,4 @@ firestore.rules           only the owner can read or write their applications
 - Reminder emails with a scheduled Cloud Function instead of only showing the list in the app
 - Export to CSV
 - Tests for `stages.ts` and the guest → account migration
+
